@@ -35,14 +35,22 @@ export default function NewInvoice() {
     setLines((ls) => ls.map((l) => (l.id === id ? { ...l, ...patch } : l)))
   }
 
-  function addLine(preset) {
-    setLines((ls) => [...ls, { id: crypto.randomUUID(), description: preset?.description || '', qty: 1, rate: preset?.rate || 0 }])
+  function addLine(preset, options = {}) {
+    let description = preset?.description || ''
+    // If a device brand is selected and this line came from a quick-add
+    // service button, attach the device to the description automatically
+    // so you don't have to add a separate device line every time.
+    if (preset && deviceBrand && !options.skipDevicePrefix) {
+      const device = deviceModel ? `${deviceBrand} ${deviceModel}` : deviceBrand
+      description = `${device} — ${description}`
+    }
+    setLines((ls) => [...ls, { id: crypto.randomUUID(), description, qty: 1, rate: preset?.rate || 0 }])
   }
 
   function addDeviceLine() {
     if (!deviceBrand) return
     const desc = deviceModel ? `${deviceBrand} ${deviceModel}` : deviceBrand
-    addLine({ description: `Device: ${desc}`, rate: 0 })
+    addLine({ description: `Device: ${desc}`, rate: 0 }, { skipDevicePrefix: true })
     setDeviceModel('')
   }
 
