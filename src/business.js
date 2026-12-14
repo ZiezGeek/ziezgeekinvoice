@@ -8,8 +8,8 @@ export const BUSINESS = {
   address: '3788 Afghan, Kinross Ext 25, 2270',
   bank: {
     accountName: 'Nkosinathi Nhlanhla',
-    bankName: 'Capitec Business',
-    accountNumber: '1055750207',
+    bankName: 'ABSA',
+    accountNumber: '4122449247',
     branchCode: '',
   },
 
